@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeineb Naimi Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --primary: #9E7B8C;
+            --secondary: #E8D5D0;
+            --cream: #FFF8F3;
+            --dark: #5A4853;
+            --accent: #C9A69B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; line-height: 1.6; }
+        .page { display: none; min-height: 100vh; animation: fadeIn 0.6s ease-out; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .top-nav { position: fixed; top: 0; left: 0; right: 0; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(255, 248, 243, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(90, 72, 83, 0.05); }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--primary); font-weight: 400; letter-spacing: 1px; }
+        .menu-toggle { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; }
+        .menu-toggle span { width: 30px; height: 2px; background: var(--primary); transition: all 0.3s ease; }
+        .mobile-nav { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh; background: linear-gradient(to bottom, var(--cream), var(--secondary)); z-index: 2000; transition: right 0.4s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 20px rgba(90, 72, 83, 0.15); }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(90, 72, 83, 0.6); z-index: 1999; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .mobile-nav-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-nav-links { list-style: none; display: flex; flex-direction: column; gap: 2rem; }
+        .mobile-nav-links li { border-bottom: 1px solid rgba(158, 123, 140, 0.2); padding-bottom: 1rem; }
+        .mobile-nav-links a { color: var(--dark); text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 1px; display: block; transition: all 0.3s ease; cursor: pointer; }
+        .mobile-nav-links a:hover { color: var(--primary); transform: translateX(10px); }
+        .close-menu { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: var(--primary); cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--primary); border-radius: 50%; transition: all 0.3s ease; }
+        .close-menu:hover { background: var(--primary); color: var(--cream); transform: rotate(90deg); }
+        .home-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; background: linear-gradient(135deg, var(--cream) 0%, var(--secondary) 100%); }
+        .home-page::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 50%, rgba(158, 123, 140, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(201, 166, 155, 0.08) 0%, transparent 50%); }
+        .home-content { text-align: center; position: relative; z-index: 2; padding: 2rem; }
+        .home-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 400; margin-bottom: 1rem; line-height: 1.2; color: var(--dark); }
+        .home-title .name { display: block; font-family: 'Great Vibes', cursive; color: var(--primary); font-size: clamp(3.5rem, 10vw, 8rem); margin: 0.5rem 0; }
+        .home-subtitle { font-size: clamp(1.2rem, 2.5vw, 1.8rem); color: var(--primary); margin-bottom: 4rem; font-weight: 300; letter-spacing: 1px; }
+        .get-started-btn { display: inline-block; padding: 1.5rem 3.5rem; background: transparent; border: 2px solid var(--primary); color: var(--primary); text-decoration: none; font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 2px; transition: all 0.4s ease; position: relative; overflow: hidden; cursor: pointer; margin-bottom: 5rem; border-radius: 50px; }
+        .get-started-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--primary); transition: left 0.4s ease; z-index: -1; }
+        .get-started-btn:hover { color: var(--cream); border-color: var(--primary); }
+        .get-started-btn:hover::before { left: 0; }
+        .about-page { padding: 8rem 3rem 5rem; background: var(--cream); color: var(--dark); min-height: 100vh; }
+        .about-content { max-width: 900px; margin: 0 auto; text-align: center; }
+        .about-main-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; margin-bottom: 2rem; line-height: 1.2; color: var(--primary); }
+        .about-subtitle { font-size: 1.4rem; margin-bottom: 1rem; color: var(--accent); font-weight: 300; }
+        .about-text { font-size: 1.2rem; line-height: 1.9; margin-bottom: 2rem; color: var(--dark); font-weight: 300; }
+        .work-section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); margin-top: 4rem; margin-bottom: 2rem; font-weight: 600; color: var(--primary); }
+        .arrow-divider { font-size: 2rem; color: var(--accent); margin: 2rem 0; display: flex; justify-content: center; gap: 3rem; }
+        .work-buttons { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
+        .work-btn { padding: 1.5rem 3rem; background: transparent; border: 2px solid var(--primary); color: var(--primary); font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 500; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; border-radius: 50px; }
+        .work-btn:hover { background: var(--primary); color: var(--cream); transform: scale(1.05); }
+        .design-page { padding: 8rem 3rem 5rem; background: linear-gradient(to bottom, var(--cream), var(--secondary)); min-height: 100vh; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--primary); font-weight: 600; letter-spacing: 2px; margin-bottom: 2rem; }
+        .projects-container { max-width: 1400px; margin: 0 auto; }
+        .project-categories { margin-bottom: 4rem; }
+        .category-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--primary); margin-bottom: 2rem; text-align: center; font-weight: 600; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; margin-bottom: 4rem; }
+        .project-card { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(158, 123, 140, 0.2); overflow: hidden; transition: all 0.4s ease; cursor: pointer; border-radius: 15px; box-shadow: 0 5px 20px rgba(90, 72, 83, 0.1); }
+        .project-card:hover { border-color: var(--primary); transform: translateY(-10px); box-shadow: 0 15px 40px rgba(158, 123, 140, 0.2); }
+        .project-image { width: 100%; height: 350px; background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .project-card:hover .project-image img { transform: scale(1.1); }
+        .placeholder-text { font-size: 1.5rem; color: rgba(158, 123, 140, 0.5); font-family: 'Poppins', sans-serif; font-weight: 300; }
+        .project-info { padding: 2rem; background: rgba(255, 255, 255, 0.9); }
+        .project-tag { font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; font-weight: 600; }
+        .project-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 0.5rem; font-weight: 600; }
+        .project-description { font-size: 1rem; color: rgba(90, 72, 83, 0.8); line-height: 1.6; font-weight: 300; }
+        
+        /* Lightbox Styles */
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 9999; justify-content: center; align-items: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { max-width: 90%; max-height: 90vh; position: relative; }
+        .lightbox-content img { width: 100%; height: auto; max-height: 90vh; object-fit: contain; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; font-size: 3rem; color: white; cursor: pointer; background: rgba(158, 123, 140, 0.8); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .lightbox-close:hover { background: var(--primary); transform: rotate(90deg); }
+        
+        .video-page { padding: 8rem 3rem 5rem; background: linear-gradient(to bottom, var(--cream), var(--secondary)); min-height: 100vh; }
+        .video-placeholder { max-width: 800px; margin: 3rem auto; padding: 4rem; background: rgba(255, 255, 255, 0.6); border: 2px dashed rgba(158, 123, 140, 0.3); text-align: center; border-radius: 15px; }
+        .video-placeholder-icon { font-size: 5rem; color: var(--primary); margin-bottom: 1rem; }
+        .video-placeholder-text { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--dark); opacity: 0.7; }
+        .go-back-container { text-align: center; margin-top: 4rem; padding-bottom: 3rem; }
+        .go-back-btn { display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2.5rem; background: transparent; border: 2px solid var(--primary); color: var(--primary); font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; border-radius: 50px; }
+        .go-back-btn:hover { background: var(--primary); color: var(--cream); transform: translateX(-5px); }
+        .go-back-btn::before { content: '←'; font-size: 1.5rem; }
+        .contact-section { margin-top: 5rem; padding: 4rem 2rem; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(90, 72, 83, 0.15); }
+        .contact-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--dark); margin-bottom: 2rem; font-weight: 600; }
+        .contact-info { max-width: 600px; margin: 0 auto; }
+        .contact-item { margin: 1.5rem 0; font-size: 1.2rem; color: var(--dark); }
+        .contact-item strong { color: var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .contact-item a { color: var(--dark); text-decoration: none; transition: color 0.3s ease; }
+        .contact-item a:hover { color: var(--primary); }
+        @media (max-width: 768px) {
+            .top-nav { padding: 1.5rem 2rem; }
+            .home-page, .about-page, .design-page, .video-page { padding: 6rem 2rem 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .work-buttons { flex-direction: column; align-items: center; }
+            .work-btn { width: 100%; max-width: 300px; }
+            .lightbox-close { top: 10px; right: 10px; font-size: 2rem; width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <div class="lightbox-close" onclick="closeLightbox()">×</div>
+            <img id="lightbox-img" src="" alt="">
+        </div>
+    </div>
+    
+    <div class="top-nav">
+        <div class="logo" id="nav-logo">Home</div>
+        <div class="menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-nav" id="mobile-menu">
+        <div class="close-menu" onclick="toggleMobileMenu()">×</div>
+        <ul class="mobile-nav-links">
+            <li><a onclick="navigateTo('home'); toggleMobileMenu();">Home</a></li>
+            <li><a onclick="navigateTo('about'); toggleMobileMenu();">about me</a></li>
+            <li><a onclick="navigateTo('design'); toggleMobileMenu();">Design</a></li>
+            <li><a onclick="navigateTo('video'); toggleMobileMenu();">Video editing</a></li>
+        </ul>
+    </div>
+    <div id="home" class="page active">
+        <div class="home-page">
+            <div class="home-content">
+                <h1 class="home-title">Hi, I'm<span class="name">zeineb</span>welcome to my portfolio</h1>
+                <p class="home-subtitle">Graphic Designer • Video Editor • Social Media Manager</p>
+                <button class="get-started-btn" onclick="navigateTo('about')">Get Started</button>
+            </div>
+        </div>
+    </div>
+    <div id="about" class="page">
+        <div class="about-page">
+            <div class="about-content">
+                <h2 class="about-main-title">I'm Zeineb Naimi</h2>
+                <p class="about-subtitle">a graphic designer, video editor<br>and a social media manager</p>
+                <p class="about-text">I believe brevity is key. My designs and videos are all about minimalism, elegance and bringing uniqueness.</p>
+                <p class="about-text">I'm experienced in creating engaging short form videos and building brand identities. I'm skilled in combining creative design with social media strategy.</p>
+                <p class="about-text">My work is based on what the client wants and what I think works best for them.</p>
+                <h3 class="work-section-title">My work</h3>
+                <div class="arrow-divider"><span>↓</span><span>↓</span></div>
+                <div class="work-buttons">
+                    <button class="work-btn" onclick="navigateTo('design')">Design</button>
+                    <button class="work-btn" onclick="navigateTo('video')">Video editing</button>
+                </div>
+                <div class="contact-section">
+                    <h3 class="contact-title">Contact me</h3>
+                    <div class="contact-info">
+                        <div class="contact-item"><strong>whatsapp:</strong> <a href="https://wa.me/21624451907">+216 24451907</a></div>
+                        <div class="contact-item"><strong>Email:</strong> <a href="mailto:zeinebnaimi301@gmail.com">zeinebnaimi301@gmail.com</a></div>
+                        <div class="contact-item"><strong>Instagram:</strong> <a href="https://instagram.com/zeineb_naimi" target="_blank">zeineb_naimi</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="design" class="page">
+        <div class="design-page">
+            <div class="section-header"><h1>Design</h1></div>
+            <div class="projects-container">
+                <div class="project-categories">
+                    <h2 class="category-title">Brand identities</h2>
+                    <div class="projects-grid">
+                        <div class="project-card" onclick="openLightbox('zeiny-brand.jpg')">
+                            <div class="project-image"><img src="zeiny-brand.jpg" alt="Zeiny Candles"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Brand Identity</div>
+                                <h3 class="project-title">Zeiny Candles</h3>
+                                <p class="project-description">Luxury candle brand with refined aesthetics — dark red elegance meets warm sophistication</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('sabrina-brand.png')">
+                            <div class="project-image"><img src="sabrina-brand.png" alt="Sabrina Accessories"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Brand Identity</div>
+                                <h3 class="project-title">Sabrina Accessories</h3>
+                                <p class="project-description">Soft, feminine jewelry brand — pastel purple dreams with delicate charm and elegance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-categories">
+                    <h2 class="category-title">Social media</h2>
+                    <div class="projects-grid">
+                        <div class="project-card" onclick="openLightbox('social_media_1.png')">
+                            <div class="project-image"><img src="social_media_1.png" alt="Workshop Gratuit"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Social Media Post</div>
+                                <h3 class="project-title">Workshop Gratuit</h3>
+                                <p class="project-description">Bold neon green event announcement with modern typography</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('social_media_2.png')">
+                            <div class="project-image"><img src="social_media_2.png" alt="Coming Soon"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Social Media Post</div>
+                                <h3 class="project-title">Coming Soon</h3>
+                                <p class="project-description">Dreamy pastel teaser for Sabrina Accessories launch</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('social_media_3.png')">
+                            <div class="project-image"><img src="social_media_3.png" alt="Matcha Parfait"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Social Media Post</div>
+                                <h3 class="project-title">Matcha Parfait</h3>
+                                <p class="project-description">Warm, aesthetic illustration with Japanese-inspired earthy tones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-categories">
+                    <h2 class="category-title">Logos only</h2>
+                    <div class="projects-grid">
+                        <div class="project-card" onclick="openLightbox('logo_1.png')">
+                            <div class="project-image"><img src="logo_1.png" alt="Rioflare"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Logo Design</div>
+                                <h3 class="project-title">Rioflare</h3>
+                                <p class="project-description">Cosmetics & Perfumes</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('logo_2.png')">
+                            <div class="project-image"><img src="logo_2.png" alt="Zeiny Candles Logo"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Logo Design</div>
+                                <h3 class="project-title">Zeiny Candles</h3>
+                                <p class="project-description">Luxury candle brand mark</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('logo_3.png')">
+                            <div class="project-image"><img src="logo_3.png" alt="Sabrina Accessories Logo"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Logo Design</div>
+                                <h3 class="project-title">Sabrina Accessories</h3>
+                                <p class="project-description">Feminine jewelry brand</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('logo_4.png')">
+                            <div class="project-image"><img src="logo_4.png" alt="Vipers Dance Group"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Logo Design</div>
+                                <h3 class="project-title">Vipers</h3>
+                                <p class="project-description">Dance group identity</p>
+                            </div>
+                        </div>
+                        <div class="project-card" onclick="openLightbox('logo_5.png')">
+                            <div class="project-image"><img src="logo_5.png" alt="Vipers Playful"></div>
+                            <div class="project-info">
+                                <div class="project-tag">Logo Design</div>
+                                <h3 class="project-title">Vipers (Playful)</h3>
+                                <p class="project-description">Fun alternative version</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="go-back-container">
+                <button class="go-back-btn" onclick="navigateTo('about')">Go back</button>
+            </div>
+        </div>
+    </div>
+    <div id="video" class="page">
+        <div class="video-page">
+            <div class="section-header"><h1>Video editing</h1></div>
+            <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶️</div>
+                <p class="video-placeholder-text">Add video URL</p>
+            </div>
+            <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶️</div>
+                <p class="video-placeholder-text">Add video URL</p>
+            </div>
+            <div class="go-back-container">
+                <button class="go-back-btn" onclick="navigateTo('about')">Go back</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobile-menu');
+            var overlay = document.querySelector('.mobile-nav-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        function navigateTo(pageId) {
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            document.getElementById(pageId).classList.add('active');
+            var names = {'home': 'Home', 'about': 'about me', 'design': 'Design', 'video': 'Video editing'};
+            document.getElementById('nav-logo').textContent = names[pageId];
+            window.scrollTo(0, 0);
+        }
+        function openLightbox(imageSrc) {
+            document.getElementById('lightbox-img').src = imageSrc;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
